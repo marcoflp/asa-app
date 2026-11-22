@@ -188,7 +188,7 @@
                             Abrir no mapa
                         </a>
                         <a href="https://www.adventistas.org/pt/asa/" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-8 py-4 glass rounded-2xl font-bold text-asa-green dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
-                            Site oficial da ASA
+                            Conhecer a ASA
                         </a>
                     </div>
                 </div>
