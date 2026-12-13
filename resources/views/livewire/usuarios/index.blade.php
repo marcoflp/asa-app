@@ -1,4 +1,10 @@
 <div class="flex h-full w-full flex-1 flex-col gap-6">
+    @if (session('success'))
+        <flux:callout variant="success" icon="check-circle">{{ session('success') }}</flux:callout>
+    @endif
+    @if (session('error'))
+        <flux:callout variant="danger" icon="x-circle">{{ session('error') }}</flux:callout>
+    @endif
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <flux:heading size="xl" class="text-zinc-900 dark:text-zinc-50 font-bold">Gerenciar Usuários</flux:heading>
         <flux:button id="tour-btn-novo-usuario" href="{{ route('usuarios.create') }}" variant="primary" icon="plus" wire:navigate class="w-full sm:w-auto font-bold shadow-sm">Novo Usuário</flux:button>
@@ -36,6 +42,9 @@
                         </td>
                         <td class="px-5 py-3.5 text-right">
                             <flux:button href="{{ route('usuarios.edit', $user) }}" size="sm" variant="ghost" icon="pencil-square" class="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white" wire:navigate />
+                            @if($user->id !== auth()->id())
+                                <flux:button wire:click="confirmDelete({{ $user->id }})" x-on:click="Flux.modal('confirm-delete').show()" size="sm" variant="ghost" icon="trash" class="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" />
+                            @endif
                         </td>
                     </tr>
                 @endforeach
@@ -53,6 +62,9 @@
                         <div class="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mt-1">{{ $user->email }}</div>
                     </div>
                     <flux:button href="{{ route('usuarios.edit', $user) }}" size="sm" variant="ghost" icon="pencil-square" class="text-zinc-700 dark:text-zinc-300" wire:navigate />
+                    @if($user->id !== auth()->id())
+                        <flux:button wire:click="confirmDelete({{ $user->id }})" x-on:click="Flux.modal('confirm-delete').show()" size="sm" variant="ghost" icon="trash" class="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" />
+                    @endif
                 </div>
                 <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center text-xs">
                     <span class="text-zinc-600 dark:text-zinc-400 font-medium">Último Acesso:</span>
@@ -70,4 +82,14 @@
             </div>
         @endforeach
     </div>
+    <flux:modal name="confirm-delete">
+        <div class="space-y-4">
+            <flux:heading class="font-bold text-zinc-900 dark:text-zinc-100">Confirmar exclusão</flux:heading>
+            <flux:text class="text-zinc-700 dark:text-zinc-300">Tem certeza que deseja remover este usuário? Essa ação não pode ser desfeita.</flux:text>
+            <div class="flex justify-end gap-2 pt-2">
+                <flux:button wire:click="$set('deletingId', null)" x-on:click="Flux.modal('confirm-delete').close()" variant="ghost">Cancelar</flux:button>
+                <flux:button wire:click="delete" x-on:click="Flux.modal('confirm-delete').close()" variant="danger" class="font-bold">Excluir Usuário</flux:button>
+            </div>
+        </div>
+    </flux:modal>
 </div>
