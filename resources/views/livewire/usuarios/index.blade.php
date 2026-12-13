@@ -25,7 +25,10 @@
                 @foreach($users as $user)
                     <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors">
                         <td class="px-5 py-3.5">
-                            <div class="font-bold text-zinc-900 dark:text-zinc-100">{{ $user->name }}</div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-zinc-900 dark:text-zinc-100">{{ $user->name }}</span>
+                                @if($user->is_admin) <flux:badge size="sm" color="emerald">Admin</flux:badge> @endif
+                            </div>
                         </td>
                         <td class="px-5 py-3.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300">{{ $user->email }}</td>
                         <td class="px-5 py-3.5">
@@ -59,7 +62,10 @@
             <div class="rounded-xl border border-zinc-200 dark:border-zinc-700 p-4 space-y-3 bg-white dark:bg-zinc-900 shadow-sm">
                 <div class="flex justify-between items-start">
                     <div>
-                        <div class="font-bold text-base text-zinc-900 dark:text-zinc-100">{{ $user->name }}</div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-base text-zinc-900 dark:text-zinc-100">{{ $user->name }}</span>
+                            @if($user->is_admin) <flux:badge size="sm" color="emerald">Admin</flux:badge> @endif
+                        </div>
                         <div class="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mt-1">{{ $user->email }}</div>
                     </div>
                     <flux:button href="{{ route('usuarios.edit', $user) }}" size="sm" variant="ghost" icon="pencil-square" class="text-zinc-700 dark:text-zinc-300" wire:navigate />

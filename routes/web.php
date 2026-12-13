@@ -28,9 +28,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('relatorio', 'relatorio')->name('relatorio');
         });
 
-    Route::get('usuarios', \App\Livewire\Usuarios\Index::class)->name('usuarios.index');
-    Route::get('usuarios/novo', \App\Livewire\Usuarios\Form::class)->name('usuarios.create');
-    Route::get('usuarios/{user}/editar', \App\Livewire\Usuarios\Form::class)->name('usuarios.edit');
+    Route::middleware('can:gerenciar-usuarios')->group(function () {
+        Route::get('usuarios', \App\Livewire\Usuarios\Index::class)->name('usuarios.index');
+        Route::get('usuarios/novo', \App\Livewire\Usuarios\Form::class)->name('usuarios.create');
+        Route::get('usuarios/{user}/editar', \App\Livewire\Usuarios\Form::class)->name('usuarios.edit');
+    });
 
     Route::get('beneficiarios', \App\Livewire\Beneficiarios\Index::class)->name('beneficiarios.index');
     Route::get('beneficiarios/novo', \App\Livewire\Beneficiarios\Form::class)->name('beneficiarios.create');

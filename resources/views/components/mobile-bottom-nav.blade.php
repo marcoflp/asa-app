@@ -155,6 +155,7 @@
                     <span>Configurações & Perfil</span>
                 </a>
 
+                @can('gerenciar-usuarios')
                 <a 
                     href="{{ route('usuarios.index') }}" 
                     wire:navigate 
@@ -168,6 +169,7 @@
                     </div>
                     <span>Gerenciar Usuários</span>
                 </a>
+                @endcan
 
                 <button 
                     type="button" 

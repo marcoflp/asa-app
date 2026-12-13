@@ -90,9 +90,11 @@
                         <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                             {{ __('Configurações') }}
                         </flux:menu.item>
-                        <flux:menu.item :href="route('usuarios.index')" icon="users" wire:navigate>
-                            {{ __('Gerenciar Usuários') }}
-                        </flux:menu.item>
+                        @can('gerenciar-usuarios')
+                            <flux:menu.item :href="route('usuarios.index')" icon="users" wire:navigate>
+                                {{ __('Gerenciar Usuários') }}
+                            </flux:menu.item>
+                        @endcan
                         @can('viewLogViewer')
                             <flux:menu.item href="/log-viewer" icon="command-line" target="_blank">
                                 {{ __('Logs do Sistema') }}

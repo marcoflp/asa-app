@@ -22,9 +22,11 @@
             <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                 {{ __('Configurações') }}
             </flux:menu.item>
-            <flux:menu.item :href="route('usuarios.index')" icon="users" wire:navigate>
-                {{ __('Gerenciar Usuários') }}
-            </flux:menu.item>
+            @can('gerenciar-usuarios')
+                <flux:menu.item :href="route('usuarios.index')" icon="users" wire:navigate>
+                    {{ __('Gerenciar Usuários') }}
+                </flux:menu.item>
+            @endcan
             <flux:menu.item @click="$dispatch('open-help-modal')" icon="question-mark-circle" class="cursor-pointer">
                 {{ __('Ajuda & Tutorial') }}
             </flux:menu.item>

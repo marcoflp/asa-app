@@ -30,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
             'viewLogViewer',
             fn ($user) => in_array(mb_strtolower($user->email), config('app.acesso_aos_logs'), true),
         );
+
+        Gate::define('gerenciar-usuarios', fn ($user) => $user->is_admin);
     }
 
     /**

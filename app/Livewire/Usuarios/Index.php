@@ -3,6 +3,7 @@
 namespace App\Livewire\Usuarios;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 class Index extends Component
@@ -16,6 +17,8 @@ class Index extends Component
 
     public function delete(): void
     {
+        Gate::authorize('gerenciar-usuarios');
+
         if (! $this->deletingId) {
             return;
         }

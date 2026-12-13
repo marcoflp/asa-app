@@ -30,6 +30,16 @@
                     <flux:input wire:model="password_confirmation" type="password" viewable />
                 </flux:field>
             </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <flux:field variant="inline">
+                    <flux:checkbox wire:model="is_admin" :disabled="$this->editandoASiMesmo()" />
+                    <flux:label>Administrador</flux:label>
+                    <flux:description>
+                        {{ $this->editandoASiMesmo() ? 'Você não pode remover o seu próprio acesso de administrador.' : 'Pode criar, editar e excluir usuários.' }}
+                    </flux:description>
+                </flux:field>
+            </div>
         </flux:card>
 
         <div class="flex flex-col-reverse sm:flex-row justify-end gap-3">
