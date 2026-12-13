@@ -1,16 +1,13 @@
 <?php
 
-use App\Models\User;
-use App\Models\Beneficiario;
-use App\Models\Produto;
-use App\Models\Retirada;
 use App\Livewire\Beneficiarios\Form as BeneficiarioForm;
 use App\Livewire\Produtos\Form as ProdutoForm;
 use App\Livewire\Retiradas\Form as RetiradaForm;
-use App\Livewire\Dashboard;
+use App\Models\Beneficiario;
+use App\Models\Produto;
+use App\Models\Retirada;
+use App\Models\User;
 use Livewire\Livewire;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\UploadedFile;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
@@ -21,12 +18,12 @@ test('system smoke test: full user journey', function () {
     // 1. Visit Dashboard
     $this->get(route('dashboard'))
         ->assertOk()
-        ->assertSee('Dashboard');
+        ->assertSee('<asa-painel', false);
 
     // 2. Create a Beneficiary
     Livewire::test(BeneficiarioForm::class)
         ->set('nome', 'João Silva')
-        ->set('cpf', '123.456.789-00')
+        ->set('cpf', '123.456.789-09')
         ->set('telefone', '(54) 99999-8888')
         ->set('num_pessoas_familia', 4)
         ->call('save')
@@ -62,15 +59,17 @@ test('system smoke test: full user journey', function () {
     $this->assertDatabaseHas('retirada_items', [
         'retirada_id' => $retirada->id,
         'produto_id' => $produto->id,
-        'quantidade' => 1
+        'quantidade' => 1,
     ]);
 
-    // 5. Verify Dashboard Metrics
-    Livewire::test(Dashboard::class)
-        ->assertViewHas('totalBeneficiariosGeral', 1)
-        ->assertViewHas('totalProdutosGeral', 1)
-        ->assertSee('João Silva');
+    $this->getJson(route('api.painel.impacto', ['periodo' => 'hoje']))
+        ->assertOk()
+        ->assertJsonPath('indicadores.familias.valor', 1)
+        ->assertJsonPath('indicadores.pessoas.valor', 4)
+        ->assertJsonPath('indicadores.retiradas.valor', 1)
+        ->assertJsonPath('indicadores.itens.valor', 1);
+
+    $this->getJson(route('api.painel.atencao'))
+        ->assertOk()
+        ->assertJsonPath('atendidasHoje.0.familia', 'João Silva');
 });
-
-
-

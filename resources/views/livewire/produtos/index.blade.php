@@ -154,7 +154,7 @@
                     <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100">Categoria</th>
                     <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100">Unidade</th>
                     <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100">Estoque</th>
-                    <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100">Descrição</th>
+                    <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100">Página inicial</th>
                     <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100">Status</th>
                     <th class="px-4 py-3.5 font-bold text-zinc-900 dark:text-zinc-100 text-right">Ações</th>
                 </tr>
@@ -178,7 +178,17 @@
                                 <span class="text-zinc-400 font-normal italic">Sem controle</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3.5 text-zinc-600 dark:text-zinc-400 max-w-xs truncate">{{ $p->descricao ?? '—' }}</td>
+                        <td class="px-4 py-3.5">
+                            <button type="button" wire:click="toggleUrgente({{ $p->id }})" aria-pressed="{{ $p->urgente ? 'true' : 'false' }}"
+                                title="{{ $p->urgente ? 'Clique para tirar da página inicial' : 'Clique para mostrar na página inicial' }}"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer {{ $p->urgente ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800' : 'bg-white text-zinc-600 border-zinc-300 hover:border-amber-400 hover:text-amber-800 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-700' }}">
+                                @if ($p->urgente)
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> Urgente
+                                @else
+                                    Marcar urgente
+                                @endif
+                            </button>
+                        </td>
                         <td class="px-4 py-3.5">
                             <button wire:click="toggleAtivo({{ $p->id }})" class="cursor-pointer">
                                 @if ($p->ativo)
@@ -194,8 +204,8 @@
                         </td>
                         <td class="px-4 py-3.5 text-right">
                             <div class="flex justify-end gap-2">
-                                <flux:button href="{{ route('produtos.edit', $p) }}" size="sm" variant="ghost" icon="pencil" class="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white" wire:navigate />
-                                <flux:button wire:click="confirmDelete({{ $p->id }})" x-on:click="Flux.modal('confirm-delete').show()" size="sm" variant="ghost" icon="trash" class="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" />
+                                <flux:button href="{{ route('produtos.edit', $p) }}" size="sm" variant="ghost" icon="pencil" tooltip="Editar" aria-label="Editar" class="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white" wire:navigate />
+                                <flux:button wire:click="confirmDelete({{ $p->id }})" size="sm" variant="ghost" icon="trash" tooltip="Excluir" aria-label="Excluir" class="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" />
                             </div>
                         </td>
                     </tr>
@@ -218,8 +228,8 @@
                         <span class="inline-block text-xs font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded mt-1 capitalize">{{ $p->categoria }}</span>
                     </div>
                     <div class="flex gap-1.5 self-end sm:self-start">
-                        <flux:button href="{{ route('produtos.edit', $p) }}" size="sm" variant="ghost" icon="pencil" class="text-zinc-700 dark:text-zinc-300" wire:navigate />
-                        <flux:button wire:click="confirmDelete({{ $p->id }})" x-on:click="Flux.modal('confirm-delete').show()" size="sm" variant="ghost" icon="trash" class="text-rose-600 dark:text-rose-400" />
+                        <flux:button href="{{ route('produtos.edit', $p) }}" size="sm" variant="ghost" icon="pencil" tooltip="Editar" aria-label="Editar" class="text-zinc-700 dark:text-zinc-300" wire:navigate />
+                        <flux:button wire:click="confirmDelete({{ $p->id }})" size="sm" variant="ghost" icon="trash" tooltip="Excluir" aria-label="Excluir" class="text-rose-600 dark:text-rose-400" />
                     </div>
                 </div>
                 <div class="flex flex-col gap-2 text-sm pt-2 border-t border-zinc-100 dark:border-zinc-800">
@@ -230,6 +240,18 @@
                     <div class="w-full flex justify-between">
                         <span class="text-zinc-600 dark:text-zinc-400 font-medium">Estoque:</span>
                         <span class="font-bold text-zinc-900 dark:text-zinc-100">{{ $p->estoque ?? 'Sem controle' }}</span>
+                    </div>
+                    <div class="w-full flex justify-between items-center">
+                        <span class="text-zinc-600 dark:text-zinc-400 font-medium">Página inicial:</span>
+                        <button type="button" wire:click="toggleUrgente({{ $p->id }})" aria-pressed="{{ $p->urgente ? 'true' : 'false' }}"
+                                title="{{ $p->urgente ? 'Clique para tirar da página inicial' : 'Clique para mostrar na página inicial' }}"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer {{ $p->urgente ? 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800' : 'bg-white text-zinc-600 border-zinc-300 hover:border-amber-400 hover:text-amber-800 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-700' }}">
+                                @if ($p->urgente)
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> Urgente
+                                @else
+                                    Marcar urgente
+                                @endif
+                            </button>
                     </div>
                     <div class="w-full flex justify-between items-center">
                         <span class="text-zinc-600 dark:text-zinc-400 font-medium">Status:</span>
@@ -262,14 +284,30 @@
 
     <div>{{ $produtos->links() }}</div>
 
-    <flux:modal name="confirm-delete">
+    <flux:modal name="confirm-delete" class="w-full max-w-md">
         <div class="space-y-4">
-            <flux:heading class="font-bold text-zinc-900 dark:text-zinc-100">Confirmar exclusão</flux:heading>
-            <flux:text class="text-zinc-700 dark:text-zinc-300">Tem certeza que deseja remover este produto? Retiradas já registradas não serão afetadas.</flux:text>
-            <div class="flex justify-end gap-2 pt-2">
-                <flux:button wire:click="$set('deletingId', null)" x-on:click="Flux.modal('confirm-delete').close()" variant="ghost">Cancelar</flux:button>
-                <flux:button wire:click="delete" x-on:click="Flux.modal('confirm-delete').close()" variant="danger" class="font-bold">Excluir Produto</flux:button>
-            </div>
+            @if ($excluindoUsos > 0)
+                <flux:heading size="xl">Não dá para excluir {{ $excluindoNome }}</flux:heading>
+                <flux:text class="text-base">
+                    Esse produto já saiu em {{ $excluindoUsos }} {{ $excluindoUsos === 1 ? 'retirada' : 'retiradas' }}. Excluir apagaria esse histórico.
+                    Se ele não é mais usado, <strong class="text-zinc-900 dark:text-white">desative</strong>: some das retiradas e da página inicial, mas o histórico fica guardado.
+                </flux:text>
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
+                    <flux:modal.close>
+                        <flux:button variant="ghost" class="w-full sm:w-auto" wire:click="$set('deletingId', null)">Cancelar</flux:button>
+                    </flux:modal.close>
+                    <flux:button wire:click="desativar" x-on:click="Flux.modal('confirm-delete').close()" variant="primary" class="w-full sm:w-auto">Desativar produto</flux:button>
+                </div>
+            @else
+                <flux:heading size="xl">Excluir {{ $excluindoNome }}?</flux:heading>
+                <flux:text class="text-base">O produto será apagado e não dá para recuperar depois.</flux:text>
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
+                    <flux:modal.close>
+                        <flux:button variant="filled" class="w-full sm:w-auto" wire:click="$set('deletingId', null)">Não, manter produto</flux:button>
+                    </flux:modal.close>
+                    <flux:button wire:click="delete" x-on:click="Flux.modal('confirm-delete').close()" variant="danger" class="w-full sm:w-auto">Sim, excluir</flux:button>
+                </div>
+            @endif
         </div>
     </flux:modal>
 

@@ -45,6 +45,7 @@
                             @if($user->id !== auth()->id())
                                 <flux:button wire:click="confirmDelete({{ $user->id }})" x-on:click="Flux.modal('confirm-delete').show()" size="sm" variant="ghost" icon="trash" class="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" />
                             @endif
+                            <flux:button href="{{ route('usuarios.edit', $user) }}" size="sm" variant="ghost" icon="pencil-square" tooltip="Editar" aria-label="Editar" class="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white" wire:navigate />
                         </td>
                     </tr>
                 @endforeach
@@ -65,6 +66,7 @@
                     @if($user->id !== auth()->id())
                         <flux:button wire:click="confirmDelete({{ $user->id }})" x-on:click="Flux.modal('confirm-delete').show()" size="sm" variant="ghost" icon="trash" class="text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" />
                     @endif
+                    <flux:button href="{{ route('usuarios.edit', $user) }}" size="sm" variant="ghost" icon="pencil-square" tooltip="Editar" aria-label="Editar" class="text-zinc-700 dark:text-zinc-300" wire:navigate />
                 </div>
                 <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center text-xs">
                     <span class="text-zinc-600 dark:text-zinc-400 font-medium">Último Acesso:</span>

@@ -12,14 +12,25 @@
 </title>
 
 <link rel="manifest" href="/manifest.json" />
-<link rel="icon" href="/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png">
+<link rel="icon" href="/logo.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=2">
 
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 
 <script>
     (function () {
+        // Na primeira visita o tema padrão é o claro. Depois vale o que o usuário escolher
+        // em Configurações > Aparência (inclusive "Sistema").
+        try {
+            if (!localStorage.getItem('asa.tema-padrao')) {
+                if (!localStorage.getItem('flux.appearance')) {
+                    localStorage.setItem('flux.appearance', 'light');
+                }
+                localStorage.setItem('asa.tema-padrao', '1');
+            }
+        } catch (e) {}
+
         function syncTheme() {
             var theme = localStorage.getItem('flux.appearance') || 'system';
             var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);

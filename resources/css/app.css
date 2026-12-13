@@ -1,3 +1,10 @@
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/outfit/800.css';
+@import '@fontsource/great-vibes/400.css';
 @import 'tailwindcss';
 @import '../../vendor/livewire/flux/dist/flux.css';
 
@@ -30,6 +37,7 @@
     --color-asa-gold: #d6a838;
     --color-asa-green: #1a2f26;
     --font-outfit: "Outfit", sans-serif;
+    --font-script: "Great Vibes", cursive;
 
     --animate-fade-in: fade-in 1s ease-out forwards;
     --animate-slide-up: slide-up 0.8s ease-out forwards;
@@ -107,10 +115,11 @@
         border-color: var(--color-gray-200, currentColor);
     }
 
+    /* clip (e não hidden): evita rolagem lateral sem quebrar a barra lateral fixa (position: sticky) */
     html,
     body {
         max-width: 100vw;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 
     [data-flux-main] {
@@ -436,16 +445,17 @@ aside[data-flux-sidebar] [data-flux-sidebar-item]:hover {
     color: #ffffff !important;
 }
 
-aside[data-flux-sidebar] [data-flux-sidebar-item][data-current="true"],
-aside[data-flux-sidebar] [data-flux-sidebar-item][aria-current="page"] {
-    background-color: rgba(214, 168, 56, 0.25) !important;
+/* Item ativo: branco e em negrito, com fundo claro discreto (o Flux marca com data-current sem valor) */
+[data-flux-sidebar] [data-flux-sidebar-item][data-current],
+[data-flux-sidebar] [data-flux-sidebar-item][aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.14) !important;
     color: #ffffff !important;
     font-weight: 700 !important;
 }
 
-aside[data-flux-sidebar] [data-flux-sidebar-item][data-current="true"] svg,
-aside[data-flux-sidebar] [data-flux-sidebar-item][aria-current="page"] svg {
-    color: #fde047 !important;
+[data-flux-sidebar] [data-flux-sidebar-item][data-current] *,
+[data-flux-sidebar] [data-flux-sidebar-item][aria-current="page"] * {
+    color: #ffffff !important;
 }
 
 aside[data-flux-sidebar] [data-flux-sidebar-group-heading],
@@ -456,4 +466,15 @@ aside[data-flux-sidebar] [data-flux-heading] {
     letter-spacing: 0.08em !important;
     text-transform: uppercase !important;
     opacity: 1 !important;
+}
+[x-cloak] {
+    display: none !important;
+}
+
+/* Espaço no fim da página para o botão flutuante "Ajuda e Manual" não cobrir os botões de salvar.
+   Fora de @layer para valer sobre o padding do Flux. */
+@media (min-width: 1024px) {
+    [data-flux-main] {
+        padding-bottom: 6rem;
+    }
 }
